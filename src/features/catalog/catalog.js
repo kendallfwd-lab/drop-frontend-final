@@ -1,3 +1,5 @@
+import localData from '../../db.json';
+
 export class Product {
   constructor(data) {
     if (!data?.id || !data?.name || !Number.isInteger(data.priceCRC) || data.priceCRC < 0) {
@@ -98,11 +100,13 @@ export class ProductService {
       : fetch(`${publicApiBase ? `${publicApiBase}/api` : '/api'}/catalog/products`, { signal })
         .then(response => response.ok ? response.json() : [])
         .catch(() => []);
+    const settingsRequest = publicApiBase ? Promise.resolve(localData.settings) : this.getJson('/settings', signal);
+    const siteSectionsRequest = publicApiBase ? Promise.resolve(localData.siteSections) : this.getJson('/siteSections', signal);
     const [products, dbProducts, settings, siteSections, promotions] = await Promise.all([
       import.meta.env.MODE === 'test' ? this.getJson('/products', signal) : Promise.resolve([]),
       catalogRequest,
-      this.getJson('/settings', signal),
-      this.getJson('/siteSections', signal),
+      settingsRequest,
+      siteSectionsRequest,
       promotionsRequest,
     ]);
     const merged = new Map(products.map((product) => [product.id, product]));
