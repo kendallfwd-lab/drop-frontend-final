@@ -1,0 +1,111 @@
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-sidebar,
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-topbar,
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-kpi,
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-panel,
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-resource-panel,
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-marketing-card {
+  background-repeat: no-repeat;
+}
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-sidebar {
+  background-position: left bottom;
+  background-size: 150px auto;
+}
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-topbar {
+  background-position: right top;
+  background-size: 210px auto;
+}
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-kpi {
+  background-position: right bottom;
+  background-size: 74px auto;
+}
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-panel,
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-resource-panel,
+.dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-marketing-card {
+  background-position: right bottom;
+  background-size: 118px auto;
+}
+.dz-admin[data-admin-theme="christmas"] .dz-sidebar,
+.dz-admin[data-admin-theme="christmas"] .dz-topbar,
+.dz-admin[data-admin-theme="christmas"] .dz-kpi,
+.dz-admin[data-admin-theme="christmas"] .dz-panel,
+.dz-admin[data-admin-theme="christmas"] .dz-resource-panel,
+.dz-admin[data-admin-theme="christmas"] .dz-marketing-card { background-image: url('/themes/decorations/christmas.svg'); }
+.dz-admin[data-admin-theme="halloween"] .dz-sidebar,
+.dz-admin[data-admin-theme="halloween"] .dz-topbar,
+.dz-admin[data-admin-theme="halloween"] .dz-kpi,
+.dz-admin[data-admin-theme="halloween"] .dz-panel,
+.dz-admin[data-admin-theme="halloween"] .dz-resource-panel,
+.dz-admin[data-admin-theme="halloween"] .dz-marketing-card { background-image: url('/themes/decorations/halloween.svg'); }
+.dz-admin[data-admin-theme="new-year"] .dz-sidebar,
+.dz-admin[data-admin-theme="new-year"] .dz-topbar,
+.dz-admin[data-admin-theme="new-year"] .dz-kpi,
+.dz-admin[data-admin-theme="new-year"] .dz-panel,
+.dz-admin[data-admin-theme="new-year"] .dz-resource-panel,
+.dz-admin[data-admin-theme="new-year"] .dz-marketing-card { background-image: url('/themes/decorations/new-year.svg'); }
+.dz-admin[data-admin-theme="valentine"] .dz-sidebar,
+.dz-admin[data-admin-theme="valentine"] .dz-topbar,
+.dz-admin[data-admin-theme="valentine"] .dz-kpi,
+.dz-admin[data-admin-theme="valentine"] .dz-panel,
+.dz-admin[data-admin-theme="valentine"] .dz-resource-panel,
+.dz-admin[data-admin-theme="valentine"] .dz-marketing-card { background-image: url('/themes/decorations/valentine.svg'); }
+.dz-admin[data-admin-theme="costa-rica"] .dz-sidebar,
+.dz-admin[data-admin-theme="costa-rica"] .dz-topbar,
+.dz-admin[data-admin-theme="costa-rica"] .dz-kpi,
+.dz-admin[data-admin-theme="costa-rica"] .dz-panel,
+.dz-admin[data-admin-theme="costa-rica"] .dz-resource-panel,
+.dz-admin[data-admin-theme="costa-rica"] .dz-marketing-card { background-image: url('/themes/decorations/costa-rica.svg'); }
+.dz-admin[data-admin-theme="black-friday"] .dz-sidebar,
+.dz-admin[data-admin-theme="black-friday"] .dz-topbar,
+.dz-admin[data-admin-theme="black-friday"] .dz-kpi,
+.dz-admin[data-admin-theme="black-friday"] .dz-panel,
+.dz-admin[data-admin-theme="black-friday"] .dz-resource-panel,
+.dz-admin[data-admin-theme="black-friday"] .dz-marketing-card { background-image: url('/themes/decorations/black-friday.svg'); }
+.dz-admin[data-admin-theme="summer"] .dz-sidebar,
+.dz-admin[data-admin-theme="summer"] .dz-topbar,
+.dz-admin[data-admin-theme="summer"] .dz-kpi,
+.dz-admin[data-admin-theme="summer"] .dz-panel,
+.dz-admin[data-admin-theme="summer"] .dz-resource-panel,
+.dz-admin[data-admin-theme="summer"] .dz-marketing-card { background-image: url('/themes/decorations/summer.svg'); }
+.dz-admin[data-admin-theme="futuristic"] .dz-sidebar,
+.dz-admin[data-admin-theme="futuristic"] .dz-topbar,
+.dz-admin[data-admin-theme="futuristic"] .dz-kpi,
+.dz-admin[data-admin-theme="futuristic"] .dz-panel,
+.dz-admin[data-admin-theme="futuristic"] .dz-resource-panel,
+.dz-admin[data-admin-theme="futuristic"] .dz-marketing-card { background-image: url('/themes/decorations/futuristic.svg'); }
+.dz-admin.dz-theme-no-decorations .dz-sidebar,
+.dz-admin.dz-theme-no-decorations .dz-topbar,
+.dz-admin.dz-theme-no-decorations .dz-kpi,
+.dz-admin.dz-theme-no-decorations .dz-panel,
+.dz-admin.dz-theme-no-decorations .dz-resource-panel,
+.dz-admin.dz-theme-no-decorations .dz-marketing-card { background-image: none !important; }
+.dz-admin[data-theme-intensity-level="0"] .dz-sidebar,
+.dz-admin[data-theme-intensity-level="0"] .dz-topbar,
+.dz-admin[data-theme-intensity-level="0"] .dz-kpi,
+.dz-admin[data-theme-intensity-level="0"] .dz-panel,
+.dz-admin[data-theme-intensity-level="0"] .dz-resource-panel,
+.dz-admin[data-theme-intensity-level="0"] .dz-marketing-card { background-image: none !important; }
+.dz-admin[data-theme-intensity-level="25"] .dz-sidebar { background-size: 90px auto; }
+.dz-admin[data-theme-intensity-level="25"] .dz-topbar { background-size: 130px auto; }
+.dz-admin[data-theme-intensity-level="25"] .dz-kpi { background-size: 50px auto; }
+.dz-admin[data-theme-intensity-level="25"] .dz-panel,
+.dz-admin[data-theme-intensity-level="25"] .dz-resource-panel,
+.dz-admin[data-theme-intensity-level="25"] .dz-marketing-card { background-size: 78px auto; }
+.dz-admin[data-theme-intensity-level="75"] .dz-sidebar { background-size: 180px auto; }
+.dz-admin[data-theme-intensity-level="75"] .dz-topbar { background-size: 240px auto; }
+.dz-admin[data-theme-intensity-level="75"] .dz-kpi { background-size: 84px auto; }
+.dz-admin[data-theme-intensity-level="75"] .dz-panel,
+.dz-admin[data-theme-intensity-level="75"] .dz-resource-panel,
+.dz-admin[data-theme-intensity-level="75"] .dz-marketing-card { background-size: 132px auto; }
+.dz-admin[data-theme-intensity-level="100"] .dz-sidebar { background-size: 210px auto; }
+.dz-admin[data-theme-intensity-level="100"] .dz-topbar { background-size: 280px auto; }
+.dz-admin[data-theme-intensity-level="100"] .dz-kpi { background-size: 96px auto; }
+.dz-admin[data-theme-intensity-level="100"] .dz-panel,
+.dz-admin[data-theme-intensity-level="100"] .dz-resource-panel,
+.dz-admin[data-theme-intensity-level="100"] .dz-marketing-card { background-size: 150px auto; }
+@media (max-width: 560px) {
+  .dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-sidebar { background-size: 90px auto; }
+  .dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-topbar { background-size: 110px auto; }
+  .dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-panel,
+  .dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-resource-panel,
+  .dz-admin[data-admin-theme]:not([data-admin-theme="original"]) .dz-marketing-card { background-size: 76px auto; }
+}

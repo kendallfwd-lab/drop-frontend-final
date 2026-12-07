@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Builds y cachés
+dist/
+.vite/
+coverage/
+
+# Variables locales y de despliegue
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.temp
+
+# Resultados de pruebas
+test-results/
