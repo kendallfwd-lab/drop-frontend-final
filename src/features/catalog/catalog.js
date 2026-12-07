@@ -1,4 +1,4 @@
-import localData from '../../db.json';
+import localData from '../../../db.json';
 
 export class Product {
   constructor(data) {
