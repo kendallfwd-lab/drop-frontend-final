@@ -147,9 +147,6 @@ export function createCartWhatsAppUrl(phone, cart, order = {}) {
       return `${discount.label} (${thresholdLabel}): -${formatCRC(discount.amount)}`;
     }), ''] : []),
     `Total publicado: ${formatCRC(cartTotal(cart))}`,
-    ...(order.invoiceNumber ? ['', `Número de factura interna: ${order.invoiceNumber}`] : []),
-    ...(order.code ? [`Número de pedido: ${order.code}`] : []),
-    ...(order.trackingUrl ? [`Seguimiento: ${order.trackingUrl}`] : []),
     '',
     'Estamos en revisión de tu pedido.',
   ].join('\n');

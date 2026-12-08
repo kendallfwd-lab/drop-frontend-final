@@ -7,7 +7,6 @@ const ProductPage = lazy(() => import('../features/catalog/pages/ProductPage.jsx
 const CartPage = lazy(() => import('../features/cart/pages/CartPage.jsx'));
 const ComparisonPage = lazy(() => import('../features/comparison/pages/ComparisonPage.jsx'));
 const PromotionsPage = lazy(() => import('../features/promotions/pages/PromotionsPage.jsx'));
-const TrackingPage = lazy(() => import('../features/tracking/pages/TrackingPage.jsx'));
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage.jsx'));
 import ScrollToTop from './ScrollToTop.jsx';
 import AdminRoute from '../features/admin/auth/AdminRoute.jsx';
@@ -39,7 +38,6 @@ export default function AppRoutes() {
       <Route path="carrito" element={<LazyRoute><CartPage /></LazyRoute>} />
       <Route path="comparar" element={<LazyRoute><ComparisonPage /></LazyRoute>} />
       <Route path="promociones" element={<LazyRoute><PromotionsPage /></LazyRoute>} />
-      <Route path="rastrear-pedido" element={<LazyRoute><TrackingPage /></LazyRoute>} />
       <Route path="privacidad" element={<LazyRoute><PrivacyPage /></LazyRoute>} />
       <Route path="terminos" element={<LazyRoute><TermsPage /></LazyRoute>} />
       <Route path="eliminar-cuenta" element={<LazyRoute><DataRequestPage /></LazyRoute>} />

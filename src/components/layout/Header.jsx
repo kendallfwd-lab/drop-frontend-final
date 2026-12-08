@@ -37,7 +37,6 @@ export default function Header({ settings, sections, cartCount, onOpenCart, cart
       <Link to="/admin/login" className="brand-link" onClick={() => setOpen(false)} aria-label="Acceso administrativo de Drop Zone"><Brand /></Link>
       <nav className={`primary-nav ${open ? 'primary-nav--open' : ''}`} id="main-navigation" aria-label="Navegación principal">
         {sections.filter((item) => item.enabled).map((item) => <Link key={item.id} to={sectionRoutes[item.id] || ROUTES.HOME} onClick={() => setOpen(false)}>{item.label}</Link>)}
-        <Link to={ROUTES.TRACKING} onClick={() => setOpen(false)}>Rastrear pedido</Link>
       </nav>
       <div className="site-header__actions">
         <WhatsAppLink phone={settings.whatsappPhone} className="button button--whatsapp header-whatsapp"><span className="header-whatsapp__long">Escríbenos</span><span className="header-whatsapp__short">WhatsApp</span></WhatsAppLink>

@@ -234,9 +234,9 @@ describe('catalog experience', () => {
     expect(orderMessage).toContain('Cantidad: 3');
     expect(orderMessage).toContain('Descuento en estuches para iPhone (2 o más unidades): -₡2.000');
     expect(orderMessage).toContain('Total publicado: ₡16.000');
-    expect(orderMessage).toContain('DZ-2026-001050');
-    expect(orderMessage).toContain('DZ-2026-001051');
-    expect(orderMessage).toContain('secure_tracking_token_abcdefghijklmnopqrstuvwxyz123456');
+    expect(orderMessage).not.toContain('Número de factura interna');
+    expect(orderMessage).not.toContain('Número de pedido');
+    expect(orderMessage).not.toContain('Seguimiento:');
     expect(within(cart).getByText('Tu carrito está vacío')).toBeInTheDocument();
     openWhatsApp.mockRestore();
   });
