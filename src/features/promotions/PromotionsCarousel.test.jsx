@@ -10,33 +10,23 @@ function renderPromotions() {
 
 describe('PromotionsCarousel', () => {
   afterEach(cleanup);
-  it('moves between promotion slides with the carousel controls', () => {
+
+  it('muestra únicamente la promoción 2x1 en estuches', () => {
     renderPromotions();
 
-    expect(screen.getByText('Dos estuches, una sola elección')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Ver siguiente promoción' }));
-
-    expect(screen.getByText('AirPods 4 + tu estuche')).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Promociones destacadas' })).toHaveAttribute('aria-roledescription', 'carrusel');
+    expect(screen.getByText('Promoci\u00f3n 2x1 en Estuches')).toBeInTheDocument();
+    expect(screen.queryByText('AirPods 4 + tu estuche')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Ir a Promoci\u00f3n 2x1 en Estuches' })).toHaveAttribute('aria-current', 'true');
   });
 
-  it('opens the case-pair configurator and exposes its WhatsApp action', () => {
+  it('abre el configurador del combo y expone la acci\u00f3n de WhatsApp', () => {
     renderPromotions();
-    fireEvent.click(screen.getByRole('button', { name: 'Elegir combo' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Consultar Disponibilidad' }));
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Personalizá tu combo' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Personaliz\u00e1 tu combo' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Seleccionar color del estuche de iPhone' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Seleccionar color del estuche de AirPods' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Solicitar combo de estuches/ })).toHaveAttribute('href', expect.stringContaining('wa.me'));
-  });
-
-  it('opens the AirPods configurator after selecting its slide', () => {
-    renderPromotions();
-    fireEvent.click(screen.getByRole('button', { name: 'Ver siguiente promoción' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Personalizar promoción' }));
-
-    expect(screen.getByRole('heading', { name: 'Personalizá tu promoción' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Solicitar esta selección/ })).toHaveAttribute('href', expect.stringContaining('wa.me'));
   });
 });

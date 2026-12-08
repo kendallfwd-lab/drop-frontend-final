@@ -10,7 +10,7 @@ const templateAccent = { CASES_PREMIUM: 'slate', AUDIO_PREMIUM: 'blue', USB_C_CH
 
 function dynamicDefinition(item) {
   return {
-    id: `dynamic-${item.id}`,
+    id: item.legacyKey || `dynamic-${item.id}`,
     legacyKey: item.legacyKey,
     eyebrow: item.category || item.templateKey?.replaceAll('_', ' ') || 'Promoción Drop Zone',
     title: item.headline || item.name,
@@ -25,6 +25,7 @@ function dynamicDefinition(item) {
     imageGallery: Array.isArray(item.imageGallery) && item.imageGallery.length ? item.imageGallery.filter(Boolean).slice(0, 8) : [item.imageUrl].filter(Boolean),
     imageAlt: item.imageAlt || item.headline || item.name,
     actionType: item.actionType || 'open-product',
+    interactiveConfig: item.interactiveConfig || null,
   };
 }
 
@@ -87,9 +88,16 @@ export default function PromotionsCarousel({ catalog, settings, promotions, hidd
   const caseProduct = catalog.find('estuches-airpods');
   const iphoneCaseProduct = catalog.find('estuches-iphone');
   const selectedModel = catalog.find(selectedModelId) || featuredProduct;
-  const selectedColor = caseProduct?.colors?.find((color) => color.name === selectedCaseColor) || caseProduct?.colors?.[0];
-  const selectedIphonePairColor = iphoneCaseProduct?.colors?.find((color) => color.name === selectedIphoneCaseColor) || iphoneCaseProduct?.colors?.[0];
-  const selectedPairColor = caseProduct?.colors?.find((color) => color.name === selectedPairCaseColor) || caseProduct?.colors?.[0];
+  const configuredGroup = (productId) => activePromotion?.interactiveConfig?.groups?.find((group) => group.productId === productId);
+  const configuredAirpodsGroup = configuredGroup('estuches-airpods');
+  const configuredIphoneGroup = configuredGroup('estuches-iphone');
+  const airpodsColors = configuredAirpodsGroup?.colors?.length ? configuredAirpodsGroup.colors : (caseProduct?.colors || []);
+  const iphoneColors = configuredIphoneGroup?.colors?.length ? configuredIphoneGroup.colors : (iphoneCaseProduct?.colors || []);
+  const airpodsModels = configuredAirpodsGroup?.models?.length ? configuredAirpodsGroup.models : (caseProduct?.models || []);
+  const iphoneModels = configuredIphoneGroup?.models?.length ? configuredIphoneGroup.models : (iphoneCaseProduct?.models || []);
+  const selectedColor = airpodsColors.find((color) => color.name === selectedCaseColor) || airpodsColors[0];
+  const selectedIphonePairColor = iphoneColors.find((color) => color.name === selectedIphoneCaseColor) || iphoneColors[0];
+  const selectedPairColor = airpodsColors.find((color) => color.name === selectedPairCaseColor) || airpodsColors[0];
   const prices = activePromotion?.products?.flatMap((product) => product.variants?.length ? product.variants.map((variant) => variant.priceCRC) : [product.priceCRC]).filter(Number.isFinite) || [];
   const startingPrice = activePromotion?.fixedPriceCRC || (prices.length ? Math.min(...prices) : null);
   const openConfigurator = () => {
@@ -205,12 +213,12 @@ export default function PromotionsCarousel({ catalog, settings, promotions, hidd
           {isCasePairConfigurator ? <div className="promotion-dialog__body promotion-dialog__body--case-pair">
             <div className="promotion-dialog__preview"><div className="promotion-dialog__preview-images promotion-dialog__preview-images--pair"><img src={selectedIphonePairColor?.image || iphoneCaseProduct?.image} alt={`Estuche para iPhone ${selectedIphonePairColor?.name || ''}`} /><img src={selectedPairColor?.image || caseProduct?.image} alt={`Estuche para AirPods ${selectedPairColor?.name || ''}`} /></div><strong>Dos estuches protectores</strong></div>
             <div className="promotion-dialog__options">
-              <AccessiblePicker label="1. Modelo de iPhone" value={selectedIphoneCaseModel} onChange={setSelectedIphoneCaseModel} className="promotion-dialog__picker promotion-dialog__picker--iphone" options={(iphoneCaseProduct?.models || []).map((model) => ({ value: model, label: model }))} />
+              <AccessiblePicker label="1. Modelo de iPhone" value={selectedIphoneCaseModel} onChange={setSelectedIphoneCaseModel} className="promotion-dialog__picker promotion-dialog__picker--iphone" options={iphoneModels.map((model) => ({ value: model, label: model }))} />
               <div className="promotion-dialog__pair-color"><span>2. Color del estuche de iPhone</span><strong>{selectedIphonePairColor?.name}</strong></div>
-              <div className="promotion-dialog__colors" role="group" aria-label="Seleccionar color del estuche de iPhone">{iphoneCaseProduct?.colors?.map((color) => <button key={`iphone-pair-${color.name}`} type="button" className={`promotion-color ${selectedIphonePairColor?.name === color.name ? 'promotion-color--selected' : ''}`} aria-label={`Estuche de iPhone ${color.name}`} aria-pressed={selectedIphonePairColor?.name === color.name} onClick={() => setSelectedIphoneCaseColor(color.name)}><span style={{ backgroundColor: color.hex }} /><small>{color.name}</small></button>)}</div>
-              <AccessiblePicker label="3. Modelo de AirPods" value={selectedAirpodsCaseModel} onChange={setSelectedAirpodsCaseModel} className="promotion-dialog__picker promotion-dialog__picker--second" options={(caseProduct?.models || []).map((model) => ({ value: model, label: model }))} />
+              <div className="promotion-dialog__colors" role="group" aria-label="Seleccionar color del estuche de iPhone">{iphoneColors.map((color) => <button key={`iphone-pair-${color.name}`} type="button" className={`promotion-color ${selectedIphonePairColor?.name === color.name ? 'promotion-color--selected' : ''}`} aria-label={`Estuche de iPhone ${color.name}`} aria-pressed={selectedIphonePairColor?.name === color.name} onClick={() => setSelectedIphoneCaseColor(color.name)}><span style={{ backgroundColor: color.hex }} /><small>{color.name}</small></button>)}</div>
+              <AccessiblePicker label="3. Modelo de AirPods" value={selectedAirpodsCaseModel} onChange={setSelectedAirpodsCaseModel} className="promotion-dialog__picker promotion-dialog__picker--second" options={airpodsModels.map((model) => ({ value: model, label: model }))} />
               <div className="promotion-dialog__pair-color"><span>4. Color del estuche de AirPods</span><strong>{selectedPairColor?.name}</strong></div>
-              <div className="promotion-dialog__colors" role="group" aria-label="Seleccionar color del estuche de AirPods">{caseProduct?.colors?.map((color) => <button key={`pair-${color.name}`} type="button" className={`promotion-color ${selectedPairColor?.name === color.name ? 'promotion-color--selected' : ''}`} aria-label={`Estuche de AirPods ${color.name}`} aria-pressed={selectedPairColor?.name === color.name} onClick={() => setSelectedPairCaseColor(color.name)}><span style={{ backgroundColor: color.hex }} /><small>{color.name}</small></button>)}</div>
+              <div className="promotion-dialog__colors" role="group" aria-label="Seleccionar color del estuche de AirPods">{airpodsColors.map((color) => <button key={`pair-${color.name}`} type="button" className={`promotion-color ${selectedPairColor?.name === color.name ? 'promotion-color--selected' : ''}`} aria-label={`Estuche de AirPods ${color.name}`} aria-pressed={selectedPairColor?.name === color.name} onClick={() => setSelectedPairCaseColor(color.name)}><span style={{ backgroundColor: color.hex }} /><small>{color.name}</small></button>)}</div>
               <div className="promotion-dialog__summary"><div><span>Estuche para iPhone</span><strong>{selectedIphoneCaseModel || 'Por elegir'} · {selectedIphonePairColor?.name || 'Por elegir'}</strong></div><div><span>Estuche para AirPods</span><strong>{selectedAirpodsCaseModel || 'Por elegir'} · {selectedPairColor?.name || 'Por elegir'}</strong></div><div className="promotion-dialog__total"><span>Combo de los dos</span><strong>{formatCRC(PROMOTION_PRICES.casePair)}</strong></div><p>El precio aplica al combo de dos estuches. Confirmaremos compatibilidad y disponibilidad por WhatsApp.</p></div>
               <a className="button button--whatsapp promotion-dialog__submit" href={casePairInquiryHref} target="_blank" rel="noopener noreferrer" onClick={closeConfigurator}>Solicitar combo de estuches <ArrowRight size={17} aria-hidden="true" /></a>
             </div>
@@ -225,7 +233,7 @@ export default function PromotionsCarousel({ catalog, settings, promotions, hidd
                 options={(promotionDefinitions.find((definition) => definition.id === 'airpods')?.productIds || []).map((id) => catalog.find(id)).filter(Boolean).map((product) => ({ value: product.id, label: product.name }))}
               />
               <div className="promotion-dialog__color-heading"><label>2. Color del estuche</label><span>{selectedColor?.name}</span></div>
-              <div className="promotion-dialog__colors" role="group" aria-label="Seleccionar color del estuche">{caseProduct?.colors?.map((color) => <button key={color.name} type="button" className={`promotion-color ${selectedColor?.name === color.name ? 'promotion-color--selected' : ''}`} aria-label={`Estuche ${color.name}`} aria-pressed={selectedColor?.name === color.name} onClick={() => setSelectedCaseColor(color.name)}><span style={{ backgroundColor: color.hex }} /><small>{color.name}</small></button>)}</div>
+                <div className="promotion-dialog__colors" role="group" aria-label="Seleccionar color del estuche">{airpodsColors.map((color) => <button key={color.name} type="button" className={`promotion-color ${selectedColor?.name === color.name ? 'promotion-color--selected' : ''}`} aria-label={`Estuche ${color.name}`} aria-pressed={selectedColor?.name === color.name} onClick={() => setSelectedCaseColor(color.name)}><span style={{ backgroundColor: color.hex }} /><small>{color.name}</small></button>)}</div>
               <div className="promotion-dialog__summary"><div><span>AirPods 4</span><strong>{selectedModel.formattedPrice}</strong></div><div><span>Estuche compatible</span><strong>{caseProduct?.formattedPrice || 'Por confirmar'}</strong></div><div className="promotion-dialog__total"><span>Precio de promoción</span><strong>{formatCRC(PROMOTION_PRICES.airpods)}</strong></div><p>Promoción AirPods 4 + estuche. Confirmaremos compatibilidad y existencias por WhatsApp.</p></div>
               <a className="button button--whatsapp promotion-dialog__submit" href={inquiryHref} target="_blank" rel="noopener noreferrer" onClick={closeConfigurator}>Solicitar esta selección <ArrowRight size={17} aria-hidden="true" /></a>
             </div>
