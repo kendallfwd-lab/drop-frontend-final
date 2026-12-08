@@ -200,7 +200,7 @@ describe('catalog experience', () => {
 
   it('adds a configured product, edits its quantity and sends the cart through WhatsApp', async () => {
     fetch.mockImplementation(async (url) => {
-      if (String(url).includes('/api/store/orders')) return { ok: true, json: async () => ({ id: 'order-1', code: 'DZ-1050', trackingToken: 'secure_tracking_token_abcdefghijklmnopqrstuvwxyz123456' }) };
+      if (String(url).includes('/api/store/whatsapp-orders')) return { ok: true, json: async () => ({ id: 'order-1', code: 'DZ-2026-001050', invoiceNumber: 'DZ-2026-001051', trackingToken: 'secure_tracking_token_abcdefghijklmnopqrstuvwxyz123456' }) };
       const value = String(url).endsWith('/products') ? data.products : String(url).endsWith('/settings') ? data.settings : data.siteSections;
       return { ok: true, json: async () => value };
     });
@@ -225,24 +225,20 @@ describe('catalog experience', () => {
 
     fireEvent.change(within(cart).getByRole('spinbutton', { name: 'Cantidad' }), { target: { value: '3' } });
     expect(within(cart).getByText('Total: ₡16.000')).toBeInTheDocument();
-    fireEvent.click(within(cart).getByRole('button', { name: /Registrar pedido/ }));
-    fireEvent.change(within(cart).getByLabelText('Nombre completo'), { target: { value: 'Cliente de prueba' } });
-    fireEvent.change(within(cart).getByLabelText('Correo'), { target: { value: 'cliente@example.com' } });
-    fireEvent.click(within(cart).getByLabelText('Acepto la política de privacidad'));
-    fireEvent.click(within(cart).getByLabelText('Acepto los términos del pedido'));
-    fireEvent.click(within(cart).getByRole('button', { name: 'Confirmar y registrar pedido' }));
-    await within(cart).findByText('Pedido DZ-1050 registrado');
-    expect(within(cart).getByRole('link', { name: 'Ver seguimiento' })).toHaveAttribute('href', expect.stringContaining('/rastrear-pedido?token='));
-    const orderLink = within(cart).getByRole('link', { name: /Coordinar por WhatsApp/ });
-    const orderMessage = new URL(orderLink.href).searchParams.get('text');
+    const openWhatsApp = vi.spyOn(window, 'open').mockImplementation(() => null);
+    fireEvent.click(within(cart).getByRole('button', { name: /Hacer pedido/ }));
+    await waitFor(() => expect(openWhatsApp).toHaveBeenCalled());
+    const orderMessage = new URL(openWhatsApp.mock.calls.at(-1)[0]).searchParams.get('text');
     expect(orderMessage).toContain('Modelo de iPhone: iPhone 17 Pro Max');
     expect(orderMessage).toContain('Color: Azul oscuro');
     expect(orderMessage).toContain('Cantidad: 3');
     expect(orderMessage).toContain('Descuento en estuches para iPhone (2 o más unidades): -₡2.000');
     expect(orderMessage).toContain('Total publicado: ₡16.000');
-
-    fireEvent.click(within(cart).getByRole('button', { name: /Eliminar estuche para iPhone del carrito/i }));
+    expect(orderMessage).toContain('DZ-2026-001050');
+    expect(orderMessage).toContain('DZ-2026-001051');
+    expect(orderMessage).toContain('secure_tracking_token_abcdefghijklmnopqrstuvwxyz123456');
     expect(within(cart).getByText('Tu carrito está vacío')).toBeInTheDocument();
+    openWhatsApp.mockRestore();
   });
 
   it('uses the 3D cart image in the navbar and opens the cart', () => {

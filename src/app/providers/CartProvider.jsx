@@ -138,6 +138,7 @@ export function CartProvider({ children }) {
     selectProduct, handleAddToCart, handleUpdateCartQuantity,
     closeCart: () => setCartOpen(false),
     removeFromCart: (key) => setCart((current) => removeCartItem(current, key)),
+    clearCart: () => setCart([]),
     editCartProduct: (id) => { setCartOpen(false); selectProduct(id); },
   }), [data, loadState, selectedId, tab, cart, cartOpen, cartNotice, reducedMotion, scrollToElement, selectProduct, handleAddToCart, handleUpdateCartQuantity]);
 

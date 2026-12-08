@@ -128,7 +128,7 @@ export function cartTotal(cart) {
   return Math.max(0, cartSubtotal(cart) - cartDiscount(cart));
 }
 
-export function createCartWhatsAppUrl(phone, cart) {
+export function createCartWhatsAppUrl(phone, cart, order = {}) {
   const number = String(phone).replace(/\D/g, '');
   const discounts = cartDiscountBreakdown(cart);
   const lines = cart.flatMap((item, index) => [
@@ -147,8 +147,11 @@ export function createCartWhatsAppUrl(phone, cart) {
       return `${discount.label} (${thresholdLabel}): -${formatCRC(discount.amount)}`;
     }), ''] : []),
     `Total publicado: ${formatCRC(cartTotal(cart))}`,
+    ...(order.invoiceNumber ? ['', `Número de factura interna: ${order.invoiceNumber}`] : []),
+    ...(order.code ? [`Número de pedido: ${order.code}`] : []),
+    ...(order.trackingUrl ? [`Seguimiento: ${order.trackingUrl}`] : []),
     '',
-    '¿Podrían confirmarme disponibilidad y detalles de entrega?',
+    'Estamos en revisión de tu pedido.',
   ].join('\n');
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }

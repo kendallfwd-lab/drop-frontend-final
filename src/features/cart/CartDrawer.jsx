@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ShoppingCart, Trash2, X } from 'lucide-react';
 import { QuantityStepper, WhatsAppMark } from '../../components/common/Shared.jsx';
 import { audioProductCount, cartDiscountBreakdown, cartItemCount, cartSubtotal, cartTotal, caseProductCount, createCartWhatsAppUrl, formatCRC, applePencilProductCount, iphoneCaseProductCount } from './cart.js';
-import { createDropZoneOrder } from '../admin/integrations/storefrontOrderClient.js';
+import { createWhatsAppOrder } from '../admin/integrations/storefrontOrderClient.js';
 
-const createIdempotencyKey=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
-
-export default function CartDrawer({ open, cart, settings, onClose, onUpdateQuantity, onRemove, onEditProduct, triggerRef }) {
+export default function CartDrawer({ open, cart, settings, onClose, onUpdateQuantity, onRemove, onClear, onEditProduct, triggerRef }) {
   const closeButtonRef = useRef(null);
   const dialogRef = useRef(null);
   const count = cartItemCount(cart);
@@ -17,8 +15,8 @@ export default function CartDrawer({ open, cart, settings, onClose, onUpdateQuan
   const iphoneCaseCount = iphoneCaseProductCount(cart);
   const applePencilCount = applePencilProductCount(cart);
   const discountBreakdown = cartDiscountBreakdown(cart);
-  const [checkoutOpen,setCheckoutOpen]=useState(false);const [checkoutBusy,setCheckoutBusy]=useState(false);const [checkoutError,setCheckoutError]=useState('');const [createdOrder,setCreatedOrder]=useState(null);const idempotencyRef=useRef(createIdempotencyKey());
-  const submitOrder=async event=>{event.preventDefault();setCheckoutBusy(true);setCheckoutError('');const form=new FormData(event.currentTarget);try{const order=await createDropZoneOrder({customerName:form.get('customerName'),customerEmail:form.get('customerEmail'),phone:form.get('phone'),deliveryAddress:form.get('deliveryAddress'),items:cart.map(item=>({productId:item.productId,quantity:item.quantity,options:item.options})),privacyAccepted:form.get('privacyAccepted')==='on',termsAccepted:form.get('termsAccepted')==='on',marketingAccepted:form.get('marketingAccepted')==='on',idempotencyKey:idempotencyRef.current});setCreatedOrder(order);idempotencyRef.current=createIdempotencyKey()}catch(error){setCheckoutError(error.message)}finally{setCheckoutBusy(false)}};
+  const [whatsappBusy,setWhatsappBusy]=useState(false);const [whatsappError,setWhatsappError]=useState('');const idempotencyRef=useRef(globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const openWhatsAppOrder=async()=>{if(whatsappBusy||!cart.length)return;setWhatsappBusy(true);setWhatsappError('');let whatsappWindow=null;try{try{whatsappWindow=window.open('about:blank','_blank')}catch{}const order=await createWhatsAppOrder({items:cart.map(item=>({productId:item.productId,quantity:item.quantity,options:item.options})),idempotencyKey:idempotencyRef.current});const trackingUrl=`${window.location.origin}/rastrear-pedido?token=${encodeURIComponent(order.trackingToken)}`;const url=createCartWhatsAppUrl(settings.whatsappPhone,cart,{code:order.code,invoiceNumber:order.invoiceNumber,trackingUrl});if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.location.href=url;else window.open(url,'_blank','noopener,noreferrer');onClear?.();idempotencyRef.current=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;}catch(error){if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.close();setWhatsappError(error.message)}finally{setWhatsappBusy(false)}};
 
   useEffect(() => {
     if (!open) return undefined;
@@ -89,9 +87,7 @@ export default function CartDrawer({ open, cart, settings, onClose, onUpdateQuan
           <p>La disponibilidad y entrega se confirman por WhatsApp.</p>
         </div>
         <div className="cart-drawer__actions">
-          {!checkoutOpen&&!createdOrder&&<button className="button button--whatsapp" type="button" onClick={()=>setCheckoutOpen(true)}><WhatsAppMark />Registrar pedido <ArrowRight size={17}/></button>}
-          {checkoutOpen&&!createdOrder&&<form className="cart-checkout" onSubmit={submitOrder}><label>Nombre completo<input name="customerName" required minLength="2"/></label><label>Correo<input name="customerEmail" type="email" required/></label><label>Teléfono / WhatsApp<input name="phone" type="tel"/></label><label>Dirección o punto de entrega<textarea name="deliveryAddress" rows="2"/></label><label className="cart-checkout__check"><input name="privacyAccepted" type="checkbox" required/> Acepto la política de privacidad</label><label className="cart-checkout__check"><input name="termsAccepted" type="checkbox" required/> Acepto los términos del pedido</label><label className="cart-checkout__check"><input name="marketingAccepted" type="checkbox"/> Deseo recibir novedades</label>{checkoutError&&<p role="alert">{checkoutError}</p>}<button className="button button--whatsapp" disabled={checkoutBusy}>{checkoutBusy?'Registrando…':'Confirmar y registrar pedido'}</button></form>}
-          {createdOrder&&<div className="cart-order-success"><Check size={20}/><b>Pedido {createdOrder.code} registrado</b><p>Guardá el enlace de seguimiento antes de continuar.</p><a className="button button--secondary" href={`/rastrear-pedido?token=${encodeURIComponent(createdOrder.trackingToken)}`}>Ver seguimiento</a><a className="button button--whatsapp" href={createCartWhatsAppUrl(settings.whatsappPhone, cart)} target="_blank" rel="noopener noreferrer"><WhatsAppMark />Coordinar por WhatsApp</a></div>}
+          {whatsappError&&<p className="cart-checkout__error" role="alert">{whatsappError}</p>}<button className="button button--whatsapp" type="button" onClick={openWhatsAppOrder} disabled={whatsappBusy}><WhatsAppMark />{whatsappBusy?'Preparando pedido…':'Hacer pedido'} <ArrowRight size={17}/></button>
           <button type="button" className="cart-continue" onClick={onClose}>Seguir comprando</button>
         </div>
       </>}

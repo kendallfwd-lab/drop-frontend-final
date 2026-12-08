@@ -12,14 +12,14 @@ function ScrollProgress({ reducedMotion }) {
 }
 
 export default function SiteLayout() {
-  const { data, reducedMotion, numberOfCartItems, setCartOpen, cartButtonRef, cartOpen, cart, closeCart, handleUpdateCartQuantity, removeFromCart, editCartProduct } = useCart();
+  const { data, reducedMotion, numberOfCartItems, setCartOpen, cartButtonRef, cartOpen, cart, closeCart, handleUpdateCartQuantity, removeFromCart, clearCart, editCartProduct } = useCart();
   return <>
     <ScrollProgress reducedMotion={reducedMotion} />
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Header settings={data.settings} sections={data.siteSections} cartCount={numberOfCartItems} onOpenCart={() => setCartOpen(true)} cartButtonRef={cartButtonRef} />
     <main id="contenido"><Outlet /></main>
     <Footer settings={data.settings} />
-    <CartDrawer open={cartOpen} cart={cart} settings={data.settings} onClose={closeCart} onUpdateQuantity={handleUpdateCartQuantity} onRemove={removeFromCart} onEditProduct={editCartProduct} triggerRef={cartButtonRef} />
+    <CartDrawer open={cartOpen} cart={cart} settings={data.settings} onClose={closeCart} onUpdateQuantity={handleUpdateCartQuantity} onRemove={removeFromCart} onClear={clearCart} onEditProduct={editCartProduct} triggerRef={cartButtonRef} />
     <CartNotice />
   </>;
 }
