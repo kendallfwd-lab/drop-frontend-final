@@ -102,3 +102,64 @@
 /* En escritorio el panel acompaña toda la altura del documento; en móvil sigue siendo un drawer de pantalla. */
 @media(min-width:1101px){.dz-sidebar{height:auto;min-height:100vh;align-self:stretch;position:sticky;top:0}}
 @media(max-width:1100px){.dz-sidebar{height:100dvh;min-height:100dvh}}
+
+/* Barra visible para recorrer todas las secciones del panel lateral. */
+.dz-sidebar-navigation {
+  overflow-y: scroll !important;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa4ee #f0eff8;
+  scrollbar-gutter: stable;
+}
+
+.dz-sidebar-navigation::-webkit-scrollbar {
+  width: 10px;
+}
+
+.dz-sidebar-navigation::-webkit-scrollbar-track {
+  background: #f0eff8;
+  border-radius: 999px;
+}
+
+.dz-sidebar-navigation::-webkit-scrollbar-thumb {
+  min-height: 52px;
+  background: #aaa4ee;
+  border: 2px solid #f0eff8;
+  border-radius: 999px;
+}
+
+.dz-sidebar-navigation::-webkit-scrollbar-thumb:hover {
+  background: #8178e5;
+}
+
+/* El panel completo queda fijo; únicamente la navegación se desplaza. */
+.dz-sidebar {
+  overflow: hidden !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  max-height: 100dvh !important;
+}
+
+.dz-sidebar-navigation {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.dz-sidebar-bottom {
+  flex: 0 0 auto;
+}
+
+/* En escritorio la barra no depende del alto del contenido ni deja huecos al bajar la página. */
+@media (min-width: 1101px) {
+  .dz-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0;
+    width: 248px !important;
+    flex-basis: 248px !important;
+  }
+
+  .dz-main {
+    margin-left: 248px;
+    width: calc(100% - 248px);
+  }
+}
