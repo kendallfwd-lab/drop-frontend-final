@@ -105,13 +105,17 @@
   .dz-resource-panel .dz-table-toolbar{gap:14px}
 }
 @media (max-width:760px){
+  .dz-main{overflow-x:hidden}
   .dz-topbar{position:sticky;top:0}
   .dz-breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .dz-top-actions{margin-left:auto}
+  .dz-top-actions{margin-left:auto;min-width:0;flex-shrink:1}
+  .dz-search-trigger{min-width:0}
   .dz-content{padding:18px 14px 16px}
-  .dz-page-heading{margin-bottom:16px}
+  .dz-page-heading{margin-bottom:16px;flex-direction:column;align-items:stretch;gap:12px}
+  .dz-page-heading>div:first-child{width:100%;min-width:0}
+  .dz-page-heading h1{overflow-wrap:anywhere}
   .dz-page-heading p{max-width:48rem}
-  .dz-heading-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .dz-heading-actions{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));min-width:0}
   .dz-heading-actions button{justify-content:center;min-width:0}
   .dz-resource-panel{padding:0;overflow:hidden}
   .dz-resource-panel .dz-table-toolbar{align-items:stretch;flex-wrap:wrap;padding:14px}
