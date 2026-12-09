@@ -5,6 +5,101 @@
 @media(max-width:1100px) and (min-width:761px){.dz-creative-layout{grid-template-columns:220px minmax(330px,1fr)}.dz-creative-preview{display:flex;flex-direction:column;min-height:380px;border-left:0;border-top:1px solid #e7e8ee;grid-column:1/-1}.dz-creative-card{width:min(360px,100%);min-height:350px}.dz-creative-preview-actions{width:min(700px,100%)}}
 @media(max-width:760px){.dz-creative-layout{overflow:visible}.dz-creative-chat{overflow:auto}.dz-creative-context,.dz-creative-preview{overflow:visible}.dz-creative-preview{display:block;order:3;border-left:0;border-top:1px solid #e7e8ee}.dz-creative-preview-head{margin-bottom:12px}.dz-creative-card{min-height:430px}.dz-creative-card img{height:245px}.dz-creative-preview-actions button{flex:1;justify-content:center;min-width:145px}.dz-creative-preview-actions span{width:100%}}
 
+/* Modo oscuro completo para IA creativa: ninguna columna conserva el fondo blanco. */
+.dz-admin.dz-dark .dz-content-assistant,
+.dz-admin.dz-dark .dz-creative-chat,
+.dz-admin.dz-dark .dz-creative-layout,
+.dz-admin.dz-dark .dz-creative-context,
+.dz-admin.dz-dark .dz-creative-main,
+.dz-admin.dz-dark .dz-creative-preview {
+  background: #080c15;
+  color: #f4f7ff;
+}
+
+.dz-admin.dz-dark .dz-creative-context,
+.dz-admin.dz-dark .dz-creative-preview {
+  border-color: #29354a;
+}
+
+.dz-admin.dz-dark .dz-creative-context-head b,
+.dz-admin.dz-dark .dz-creative-preview-head b,
+.dz-admin.dz-dark .dz-creative-welcome h3 {
+  color: #f4f7ff;
+}
+
+.dz-admin.dz-dark .dz-creative-context label,
+.dz-admin.dz-dark .dz-creative-welcome p,
+.dz-admin.dz-dark .dz-creative-preview-head small,
+.dz-admin.dz-dark .dz-creative-helper,
+.dz-admin.dz-dark .dz-creative-loading {
+  color: #b8c3d8;
+}
+
+.dz-admin.dz-dark .dz-creative-context select,
+.dz-admin.dz-dark .dz-creative-context input,
+.dz-admin.dz-dark .dz-creative-composer {
+  background: #151c2a;
+  color: #f4f7ff;
+  border-color: #3a4962;
+}
+
+.dz-admin.dz-dark .dz-creative-composer textarea {
+  color: #f4f7ff;
+}
+
+.dz-admin.dz-dark .dz-creative-composer textarea::placeholder {
+  color: #91a0b9;
+}
+
+.dz-admin.dz-dark .dz-creative-suggestions button,
+.dz-admin.dz-dark .dz-creative-preview-actions button {
+  background: #151c2a;
+  color: #cbd3ff;
+  border-color: #3a4962;
+}
+
+.dz-admin.dz-dark .dz-creative-source {
+  background: #182241;
+  color: #bfc7ff;
+}
+
+.dz-admin.dz-dark .dz-creative-promotion {
+  background: #332719;
+  color: #ffd08a;
+}
+
+.dz-admin.dz-dark .dz-creative-message.assistant > div {
+  background: #151c2a;
+  color: #f4f7ff;
+  border-color: #3a4962;
+}
+
+.dz-admin.dz-dark .dz-creative-preview-head span {
+  background: #24214b;
+  color: #c9c4ff;
+}
+
+/* Sobrescribe los fondos sticky del layout responsive para que no reaparezcan bloques blancos. */
+.dz-admin.dz-dark .dz-content-assistant .dz-creative-context-head,
+.dz-admin.dz-dark .dz-content-assistant .dz-creative-preview-head,
+.dz-admin.dz-dark .dz-content-assistant .dz-creative-preview-actions {
+  background: #080c15 !important;
+}
+
+.dz-admin.dz-dark .dz-creative-upload {
+  background: #151c2a;
+  border-color: #8178e5;
+}
+
+.dz-admin.dz-dark .dz-creative-upload span,
+.dz-admin.dz-dark .dz-creative-upload small {
+  color: #cbd3ff;
+}
+
+.dz-admin.dz-dark .dz-creative-preview-actions {
+  border-color: #29354a;
+}
+
 /* La tarjeta refleja el estilo pedido por la IA en tiempo real. */
 .dz-creative-card{isolation:isolate;background:var(--dz-background,#10151f)}.dz-creative-card>img{position:relative;z-index:1}.dz-creative-card>div:not(.dz-creative-style-decor){z-index:3}.dz-creative-style-decor{position:absolute!important;z-index:0!important;inset:0!important;pointer-events:none;background:radial-gradient(circle at 84% 10%,var(--dz-accent)55 0 2%,transparent 3% 100%),radial-gradient(circle at 12% 26%,var(--dz-accent)35 0 1%,transparent 2% 100%)}.dz-style-christmas:before,.dz-style-christmas:after{content:'✦  •  ✦';position:absolute;top:20px;right:18px;color:var(--dz-accent);font-size:18px;letter-spacing:7px}.dz-style-halloween:after{content:'☾';position:absolute;top:18px;right:22px;color:var(--dz-accent);font-size:42px}.dz-style-valentine:after{content:'♥  ♥';position:absolute;top:20px;right:20px;color:var(--dz-accent);font-size:22px;letter-spacing:8px}.dz-style-black_friday:after{content:'SALE';position:absolute;top:22px;right:16px;color:var(--dz-accent);font-size:10px;font-weight:900;letter-spacing:.16em}.dz-creative-card-kicker{color:var(--dz-accent)}.dz-creative-card button{background:var(--dz-button,#1662eb)}
 /* Bloque de texto separado de la fotografía para mantener contraste y legibilidad. */

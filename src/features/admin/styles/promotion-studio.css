@@ -2,6 +2,37 @@
 @media(max-width:900px){.dz-promotion-studio__body{grid-template-columns:1fr}.dz-studio-chat{min-height:300px}.dz-studio-preview{min-height:400px}.dz-promotion-studio__footer{grid-template-columns:1fr}.dz-studio-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.dz-promotion-studio-backdrop{padding:0}.dz-promotion-studio{width:100%;max-height:100dvh;height:100dvh;border-radius:0}.dz-promotion-studio__header{padding:16px 13px 12px}.dz-promotion-studio__header h2{font-size:18px}.dz-promotion-studio__header p{font-size:9px}.dz-promotion-studio__body{padding:9px 10px;gap:9px}.dz-studio-chat{min-height:280px}.dz-studio-chat__messages{min-height:170px}.dz-studio-preview{min-height:330px}.dz-studio-preview__canvas{padding:10px}.dz-studio-preview__canvas.tablet,.dz-studio-preview__canvas.mobile{padding-inline:35px}.dz-studio-slide{height:220px;padding:20px!important}.dz-studio-preview__canvas.tablet .dz-studio-slide{height:270px}.dz-studio-preview__canvas.mobile .dz-studio-slide{height:360px}.dz-studio-validation{flex-direction:column;gap:4px}.dz-promotion-studio__footer{padding:0 10px 10px;gap:8px}.dz-studio-products button{flex-basis:135px}.dz-promotion-studio__actions{padding:0 10px 12px;flex-wrap:wrap}.dz-promotion-studio__actions .dz-studio-spacer{display:none}.dz-promotion-studio__actions button{flex:1;justify-content:center}.dz-promotion-studio__actions button:first-child{flex-basis:100%}}
 
+/* En teléfono la fila de productos se recorre horizontalmente con el dedo y muestra una barra visible. */
+.dz-studio-products {
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa4ee #2c2c31;
+  scrollbar-gutter: stable;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dz-studio-products::-webkit-scrollbar { height: 9px; }
+.dz-studio-products::-webkit-scrollbar-track { background: #2c2c31; border-radius: 999px; }
+.dz-studio-products::-webkit-scrollbar-thumb { background: #aaa4ee; border: 2px solid #2c2c31; border-radius: 999px; }
+.dz-studio-products::-webkit-scrollbar-thumb:hover { background: #8178e5; }
+.dz-studio-products button { scroll-snap-align: start; }
+
+@media (max-width: 560px) {
+  .dz-studio-products {
+    margin-inline: -2px;
+    padding-inline: 2px;
+  }
+
+  .dz-studio-products button {
+    flex: 0 0 min(150px, calc(100vw - 52px));
+  }
+}
+
 /* The studio is a static preview, so it must not inherit the carousel's crop rules. */
 .dz-studio-slide{height:360px;align-items:center}
 .dz-studio-slide h3{max-width:100%;font-size:clamp(23px,2.7vw,40px)!important;line-height:.98;overflow-wrap:anywhere}
