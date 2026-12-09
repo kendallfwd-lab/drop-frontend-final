@@ -38,3 +38,7 @@
   .dz-table-toolbar>div:first-child{min-width:0;flex:1 1 100%}
   .dz-table-tools{width:100%;justify-content:flex-end}
 }
+/* Navegación lateral adaptable: drawer usable en móvil y columna estable en escritorio. */
+.dz-sidebar{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}.dz-sidebar-navigation{min-height:0;overflow:auto;overscroll-behavior:contain}.dz-main{min-width:0;overflow-x:hidden}.dz-sidebar-bottom{flex-shrink:0}
+@media(max-width:850px){.dz-sidebar{width:min(86vw,310px);flex-basis:min(86vw,310px);padding:16px 13px 12px;z-index:30}.dz-sidebar-brand{min-height:42px}.dz-sidebar-navigation{overflow:visible}.dz-mobile-scrim{z-index:29}.dz-topbar{z-index:20}}
+@media(max-width:560px){.dz-sidebar{width:min(88vw,330px);padding:14px 11px 10px}.dz-sidebar-brand{font-size:12px}.dz-sidebar-brand small{font-size:7px}.dz-nav button{min-height:44px;padding:11px 12px;font-size:13px}.dz-nav button>svg{width:19px;height:19px}.dz-nav-label{margin-top:18px}.dz-user-card{min-height:52px;padding-top:12px}.dz-sidebar-bottom{margin-top:18px}}
