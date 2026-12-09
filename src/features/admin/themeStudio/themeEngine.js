@@ -53,6 +53,9 @@ export function applyTheme(config) {
   });
   root.dataset.adminTheme = theme.id;
   root.dataset.colorMode = colorMode;
+  document.documentElement.dataset.theme = colorMode;
+  document.documentElement.style.colorScheme = colorMode;
+  try { localStorage.setItem('drop-zone-color-mode', colorMode); } catch { /* storage is optional */ }
   root.dataset.themeIntensity = String(config.intensity ?? 60);
   const intensity = Number(config.intensity ?? 60);
   root.dataset.themeIntensityLevel = intensity < 12 ? '0' : intensity < 38 ? '25' : intensity < 63 ? '50' : intensity < 88 ? '75' : '100';

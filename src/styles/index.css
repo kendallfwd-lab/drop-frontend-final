@@ -936,3 +936,49 @@
   color: #1761bc !important;
   box-shadow: 0 3px 12px rgba(0, 0, 0, .22);
 }
+
+/* Carrito completamente oscuro en el tema oscuro. */
+:root[data-theme="dark"] .cart-drawer,
+:root[data-theme="dark"] .cart-item,
+:root[data-theme="dark"] .cart-item > img,
+:root[data-theme="dark"] .cart-drawer__header button {
+  background: #0b1220 !important;
+}
+
+:root[data-theme="dark"] .cart-drawer,
+:root[data-theme="dark"] .cart-item,
+:root[data-theme="dark"] .cart-drawer__header,
+:root[data-theme="dark"] .cart-drawer__summary {
+  border-color: #30445e !important;
+}
+
+:root[data-theme="dark"] .cart-drawer h2,
+:root[data-theme="dark"] .cart-item__heading h3,
+:root[data-theme="dark"] .cart-drawer__summary strong,
+:root[data-theme="dark"] .cart-drawer__total strong {
+  color: #ffffff !important;
+}
+
+:root[data-theme="dark"] .cart-drawer__header span,
+:root[data-theme="dark"] .cart-drawer__summary-title span:first-child,
+:root[data-theme="dark"] .cart-drawer__summary span,
+:root[data-theme="dark"] .cart-drawer__summary p,
+:root[data-theme="dark"] .cart-item__heading p,
+:root[data-theme="dark"] .cart-item__edit,
+:root[data-theme="dark"] .cart-continue {
+  color: #d6e0ee !important;
+}
+
+:root[data-theme="dark"] .cart-drawer__header button,
+:root[data-theme="dark"] .cart-item__heading button {
+  color: #d6e0ee !important;
+  border-color: #405571 !important;
+}
+
+:root[data-theme="dark"] .cart-item > img {
+  border: 1px solid #30445e;
+}
+
+:root[data-theme="dark"] .cart-drawer__total {
+  border-top-color: #405571 !important;
+}

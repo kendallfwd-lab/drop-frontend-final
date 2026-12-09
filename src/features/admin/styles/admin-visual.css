@@ -178,3 +178,182 @@
   .dz-orders-panel .dz-order-id{white-space:nowrap;word-break:keep-all}
 }
 .dz-demo-account b::after{content:"Cuenta de acceso local";font-size:11px}
+
+/* Panel administrativo: superficies negras y contraste completo en modo oscuro. */
+:root[data-theme="dark"] .dz-admin {
+  --ink: #f7f9ff;
+  --muted: #aebbd0;
+  --line: #30445e;
+  --bg: #080e1b;
+  --card: #0f1929;
+  --sidebar: #0b1220;
+  --soft: #142238;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .dz-admin,
+:root[data-theme="dark"] .dz-main,
+:root[data-theme="dark"] .dz-sidebar,
+:root[data-theme="dark"] .dz-topbar,
+:root[data-theme="dark"] .dz-content {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .dz-sidebar,
+:root[data-theme="dark"] .dz-topbar {
+  border-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] .dz-sidebar {
+  background: var(--sidebar) !important;
+}
+
+:root[data-theme="dark"] .dz-topbar {
+  background: #0b1220 !important;
+}
+
+:root[data-theme="dark"] .dz-sidebar-brand,
+:root[data-theme="dark"] .dz-sidebar-brand small,
+:root[data-theme="dark"] .dz-breadcrumb,
+:root[data-theme="dark"] .dz-breadcrumb b,
+:root[data-theme="dark"] .dz-page-heading h1,
+:root[data-theme="dark"] .dz-page-heading p,
+:root[data-theme="dark"] .dz-panel-heading h2,
+:root[data-theme="dark"] .dz-panel-heading p,
+:root[data-theme="dark"] .dz-kpi,
+:root[data-theme="dark"] .dz-kpi-value,
+:root[data-theme="dark"] .dz-quick-list b,
+:root[data-theme="dark"] .dz-rate-note b,
+:root[data-theme="dark"] .dz-table-scroll td,
+:root[data-theme="dark"] .dz-table-toolbar b {
+  color: #f7f9ff !important;
+}
+
+:root[data-theme="dark"] .dz-nav-label,
+:root[data-theme="dark"] .dz-kpi-top,
+:root[data-theme="dark"] .dz-kpi-foot,
+:root[data-theme="dark"] .dz-panel-heading p,
+:root[data-theme="dark"] .dz-quick-list small,
+:root[data-theme="dark"] .dz-rate-note small,
+:root[data-theme="dark"] .dz-table-scroll th,
+:root[data-theme="dark"] .dz-table-toolbar small,
+:root[data-theme="dark"] .dz-page-footer,
+:root[data-theme="dark"] .dz-product-cell small {
+  color: #aebbd0 !important;
+}
+
+:root[data-theme="dark"] .dz-nav button {
+  color: #d6e0ee !important;
+}
+
+:root[data-theme="dark"] .dz-nav button.active {
+  background: #25215a !important;
+  color: #b8b0ff !important;
+}
+
+:root[data-theme="dark"] .dz-kpi,
+:root[data-theme="dark"] .dz-panel,
+:root[data-theme="dark"] .dz-table-scroll tr,
+:root[data-theme="dark"] .dz-help-card,
+:root[data-theme="dark"] .dz-ai-note,
+:root[data-theme="dark"] .dz-rate-note,
+:root[data-theme="dark"] .dz-notif-pop,
+:root[data-theme="dark"] .dz-modal,
+:root[data-theme="dark"] .dz-theme-card,
+:root[data-theme="dark"] .dz-theme-preview {
+  background: #0f1929 !important;
+  border-color: var(--line) !important;
+  color: #f7f9ff !important;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .dz-search-trigger,
+:root[data-theme="dark"] .dz-nav-search,
+:root[data-theme="dark"] .dz-select-btn,
+:root[data-theme="dark"] .dz-table-search,
+:root[data-theme="dark"] .dz-table-filter select,
+:root[data-theme="dark"] .dz-modal input,
+:root[data-theme="dark"] .dz-modal select,
+:root[data-theme="dark"] .dz-modal textarea,
+:root[data-theme="dark"] .dz-theme-chat input {
+  background: #0b1220 !important;
+  color: #f7f9ff !important;
+  border-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] .dz-search-trigger input,
+:root[data-theme="dark"] .dz-nav-search input,
+:root[data-theme="dark"] .dz-theme-chat input::placeholder,
+:root[data-theme="dark"] .dz-modal input::placeholder,
+:root[data-theme="dark"] .dz-modal textarea::placeholder {
+  color: #c3d0e1 !important;
+}
+
+:root[data-theme="dark"] .dz-table-scroll th,
+:root[data-theme="dark"] .dz-table-scroll td,
+:root[data-theme="dark"] .dz-table-scroll tr,
+:root[data-theme="dark"] .dz-table-toolbar,
+:root[data-theme="dark"] .dz-orders-panel {
+  border-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] .dz-product-thumb,
+:root[data-theme="dark"] .dz-kpi-icon,
+:root[data-theme="dark"] .dz-quick-icon {
+  background: #182a40 !important;
+}
+
+:root[data-theme="dark"] .dz-page-footer {
+  border-color: var(--line) !important;
+}
+
+/* Refuerzo para el modo que administra Theme Studio en el propio panel. */
+.dz-admin[data-color-mode="dark"],
+.dz-admin[data-color-mode="dark"] .dz-main,
+.dz-admin[data-color-mode="dark"] .dz-content {
+  background: #080e1b !important;
+  color: #f7f9ff !important;
+}
+
+.dz-admin[data-color-mode="dark"] .dz-sidebar,
+.dz-admin[data-color-mode="dark"] .dz-topbar {
+  background: #0b1220 !important;
+  color: #f7f9ff !important;
+  border-color: #30445e !important;
+}
+
+.dz-admin[data-color-mode="dark"] .dz-sidebar-brand,
+.dz-admin[data-color-mode="dark"] .dz-sidebar-brand small,
+.dz-admin[data-color-mode="dark"] .dz-nav-label,
+.dz-admin[data-color-mode="dark"] .dz-nav button,
+.dz-admin[data-color-mode="dark"] .dz-breadcrumb,
+.dz-admin[data-color-mode="dark"] .dz-breadcrumb b,
+.dz-admin[data-color-mode="dark"] .dz-page-heading h1,
+.dz-admin[data-color-mode="dark"] .dz-page-heading p,
+.dz-admin[data-color-mode="dark"] .dz-top-actions .dz-icon-btn {
+  color: #f7f9ff !important;
+}
+
+.dz-admin[data-color-mode="dark"] .dz-nav button.active {
+  background: #312b78 !important;
+  color: #ffffff !important;
+}
+
+.dz-admin[data-color-mode="dark"] .dz-search-trigger,
+.dz-admin[data-color-mode="dark"] .dz-search-trigger input,
+.dz-admin[data-color-mode="dark"] .dz-search-trigger kbd {
+  background: #111d30 !important;
+  color: #f7f9ff !important;
+  border-color: #405571 !important;
+}
+
+.dz-admin[data-color-mode="dark"] .dz-search-trigger input::placeholder {
+  color: #c3d0e1 !important;
+}
+
+.dz-admin[data-color-mode="dark"] .dz-page-footer {
+  color: #c3d0e1 !important;
+  border-color: #30445e !important;
+}
