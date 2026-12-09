@@ -62,6 +62,57 @@
 @media(max-width:639px){.promotion-dialog__picker::before{margin-bottom:5px;font-size:9px}.promotion-dialog__picker .product-picker__trigger{min-height:37px;padding:7px 10px;font-size:11px}.promotion-dialog__picker .product-picker__menu{top:calc(100% + 5px);max-height:190px;padding:4px}.promotion-dialog__picker .product-picker__option{min-height:36px;padding:6px 8px}.promotion-dialog__picker .product-picker__option strong{font-size:11px}}
 @media(max-width:639px){.promotion-dialog__picker--second{margin-top:10px}.promotion-dialog__preview-images--pair img{height:95px}.promotion-dialog__preview-images--pair img+img{height:78px}.promotion-slide__case--pair{right:0;bottom:13%;width:31%;max-width:112px}}
 @media(max-width:639px){.promotion-dialog__pair-color{margin-top:10px;margin-bottom:5px;font-size:9px}.promotion-dialog__pair-color strong{font-size:9px}}
+
+/* El modo oscuro público mantiene una única superficie, también en promociones. */
+:root[data-theme="dark"] .promotions,
+:root[data-theme="dark"] .promotion-carousel__viewport,
+:root[data-theme="dark"] .promotion-slide,
+:root[data-theme="dark"] .promotion-slide--blue,
+:root[data-theme="dark"] .promotion-slide--slate,
+:root[data-theme="dark"] .promotion-slide--ice,
+:root[data-theme="dark"] .promotion-dialog,
+:root[data-theme="dark"] .promotion-dialog__preview,
+:root[data-theme="dark"] .promotion-dialog__summary,
+:root[data-theme="dark"] .promotion-color,
+:root[data-theme="dark"] .promotion-dialog__options select {
+  background: #0b1220 !important;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .promotion-dialog__preview,
+:root[data-theme="dark"] .promotion-dialog__summary,
+:root[data-theme="dark"] .promotion-color,
+:root[data-theme="dark"] .promotion-dialog__options select {
+  border-color: #30445e !important;
+}
+
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__copy > p,
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__detail,
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__price,
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__product-name,
+:root[data-theme="dark"] .promotion-dialog__header p,
+:root[data-theme="dark"] .promotion-dialog__options > label,
+:root[data-theme="dark"] .promotion-dialog__color-heading label,
+:root[data-theme="dark"] .promotion-dialog__color-heading span,
+:root[data-theme="dark"] .promotion-dialog__summary > div,
+:root[data-theme="dark"] .promotion-dialog__summary p {
+  color: #d6e0ee !important;
+}
+
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__eyebrow,
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__price,
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__cta {
+  color: #fff;
+}
+
+:root[data-theme="dark"] .promotion-slide__halo,
+:root[data-theme="dark"] .promotion-slide--ice .promotion-slide__halo {
+  background: transparent !important;
+}
+
+:root[data-theme="dark"] .promotion-dialog__preview-images::before {
+  display: none;
+}
 @media(max-width:639px){
   .promotion-dialog__body--case-pair .promotion-dialog__preview{grid-template-columns:1fr;min-height:230px;text-align:center}
   .promotion-dialog__body--case-pair .promotion-dialog__preview-images--pair{height:180px;align-items:end;margin-inline:auto}

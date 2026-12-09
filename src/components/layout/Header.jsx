@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { Brand, WhatsAppLink } from '../common/Shared.jsx';
 import { ROUTES } from '../../routes/routePaths.js';
 import useScrollDirection from '../../hooks/useScrollDirection.js';
+import { useTheme } from '../../app/providers/ThemeProvider.jsx';
 
 const sectionRoutes = { inicio: ROUTES.HOME, productos: ROUTES.CATALOG, comparar: ROUTES.COMPARISON, promociones: ROUTES.PROMOTIONS };
 
@@ -12,6 +13,7 @@ export default function Header({ settings, sections, cartCount, onOpenCart, cart
   const menuRef = useRef(null);
   const { pathname } = useLocation();
   const { isVisible, show } = useScrollDirection({ disabled: open });
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     show();
@@ -39,6 +41,9 @@ export default function Header({ settings, sections, cartCount, onOpenCart, cart
         {sections.filter((item) => item.enabled).map((item) => <Link key={item.id} to={sectionRoutes[item.id] || ROUTES.HOME} onClick={() => setOpen(false)}>{item.label}</Link>)}
       </nav>
       <div className="site-header__actions">
+        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'} title={isDark ? 'Modo claro' : 'Modo oscuro'}>
+          {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+        </button>
         <WhatsAppLink phone={settings.whatsappPhone} className="button button--whatsapp header-whatsapp"><span className="header-whatsapp__long">Escríbenos</span><span className="header-whatsapp__short">WhatsApp</span></WhatsAppLink>
         <button ref={cartButtonRef} className="header-cart" type="button" onClick={onOpenCart} aria-label={`Abrir carrito, ${cartCount} ${cartCount === 1 ? 'producto' : 'productos'}`}>
           <img className="header-cart__image" src="/images/cart-floating.png" alt="" aria-hidden="true" />
