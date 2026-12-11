@@ -39,6 +39,7 @@ export default function Header({ settings, sections, cartCount, onOpenCart, cart
       <Link to="/admin/login" className="brand-link" onClick={() => setOpen(false)} aria-label="Acceso administrativo de Drop Zone"><Brand /></Link>
       <nav className={`primary-nav ${open ? 'primary-nav--open' : ''}`} id="main-navigation" aria-label="Navegación principal">
         {sections.filter((item) => item.enabled).map((item) => <Link key={item.id} to={sectionRoutes[item.id] || ROUTES.HOME} onClick={() => setOpen(false)}>{item.label}</Link>)}
+        <Link className="primary-nav__account-link" to="/cuenta/acceso?mode=register" onClick={() => setOpen(false)}>Crear cuenta</Link>
       </nav>
       <div className="site-header__actions">
         <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'} title={isDark ? 'Modo claro' : 'Modo oscuro'}>

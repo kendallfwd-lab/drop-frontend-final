@@ -982,3 +982,4 @@
 :root[data-theme="dark"] .cart-drawer__total {
   border-top-color: #405571 !important;
 }
+.primary-nav__account-link{height:auto!important;min-height:38px;padding:10px 16px;border-radius:999px;background:#1769e8;color:#fff!important;font-weight:700!important;box-shadow:0 6px 16px rgba(23,105,232,.2)}.primary-nav__account-link:hover{background:#0f56c7;color:#fff!important;transform:translateY(-1px)}.primary-nav__account-link::after{display:none!important}@media(max-width:1023px){.primary-nav__account-link{justify-content:center;margin:8px 3px}}

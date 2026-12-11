@@ -22,6 +22,16 @@ export function applyTheme(config) {
   const colorMode = config.colorMode === 'system' ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : config.colorMode === 'dark' ? 'dark' : 'light';
   const dark = colorMode === 'dark';
   const p = theme.palette;
+  const templateSurface = {
+    christmas: '#fff5f2',
+    halloween: '#fff4e8',
+    'new-year': '#eef4ff',
+    valentine: '#fff0f5',
+    'costa-rica': '#edf5ff',
+    'black-friday': '#ededed',
+    summer: '#e9fbf8',
+    futuristic: '#edf2ff',
+  }[theme.id] || p.surface;
   const backgroundGradient = {
     christmas: 'radial-gradient(circle at 90% 0%, #ffe8ec 0 16%, transparent 42%), linear-gradient(145deg, #fff7f8, #fff)',
     halloween: 'radial-gradient(circle at 82% 8%, #7c3aed55, transparent 32%), linear-gradient(145deg, #160d24, #32163f)',
@@ -33,15 +43,15 @@ export function applyTheme(config) {
     futuristic: 'radial-gradient(circle at 90% 0%, #6c8cff55, transparent 32%), linear-gradient(145deg, #111a3a, #17244e)',
   }[theme.id] || (dark ? `linear-gradient(145deg, ${p.background}, #111827)` : `linear-gradient(145deg, ${p.background}, #ffffff)`);
   const tokens = {
-    '--bg-app': dark ? '#09090b' : '#f5f6f8', '--bg-sidebar': dark ? '#111113' : '#ffffff', '--bg-header': dark ? '#111113' : '#ffffff', '--bg-card': dark ? '#18181b' : '#ffffff', '--bg-elevated': dark ? '#1f1f23' : '#ffffff', '--bg-input': dark ? '#202024' : '#ffffff', '--bg-hover': dark ? '#27272a' : '#f4f4f5', '--bg-active': dark ? '#3f3f46' : '#f0efff', '--text-primary': dark ? '#fafafa' : '#18181b', '--text-secondary': dark ? '#a1a1aa' : '#52525b', '--text-muted': dark ? '#71717a' : '#737382', '--border-color': dark ? '#3f3f46' : '#e4e4e7', '--accent-primary': dark ? '#a78bfa' : p.primary, '--accent-hover': p.accent, '--text-on-accent': '#ffffff', '--color-success': dark ? '#34d399' : '#047857', '--color-warning': dark ? '#fbbf24' : '#92400e', '--color-danger': dark ? '#f87171' : '#b91c1c', '--color-info': dark ? '#60a5fa' : '#2563eb', '--focus-ring': dark ? '#a78bfa' : p.primary, '--shadow-color': dark ? '#00000080' : '#24243a18',
-    '--ink': dark ? '#fafafa' : '#18181b', '--muted': dark ? '#a1a1aa' : '#737382', '--line': dark ? '#3f3f46' : '#e4e4e7', '--bg': dark ? '#09090b' : '#f5f6f8', '--card': dark ? '#18181b' : '#ffffff', '--sidebar': dark ? '#111113' : '#ffffff', '--soft': dark ? '#1f1f23' : '#f5f5f7', '--theme-primary': p.primary, '--theme-primary-hover': p.accent, '--theme-primary-gradient': `linear-gradient(135deg, ${p.primary}, ${dark ? p.accent : p.primary})`,
+    '--bg-app': dark ? '#09090b' : '#f5f6f8', '--bg-sidebar': dark ? '#111113' : templateSurface, '--bg-header': dark ? '#111113' : templateSurface, '--bg-card': dark ? '#18181b' : templateSurface, '--bg-elevated': dark ? '#1f1f23' : templateSurface, '--bg-input': dark ? '#202024' : templateSurface, '--bg-hover': dark ? '#27272a' : '#f4f4f5', '--bg-active': dark ? '#3f3f46' : '#f0efff', '--text-primary': dark ? '#fafafa' : '#18181b', '--text-secondary': dark ? '#a1a1aa' : '#52525b', '--text-muted': dark ? '#71717a' : '#737382', '--border-color': dark ? '#3f3f46' : '#e4e4e7', '--accent-primary': dark ? '#a78bfa' : p.primary, '--accent-hover': p.accent, '--text-on-accent': '#ffffff', '--color-success': dark ? '#34d399' : '#047857', '--color-warning': dark ? '#fbbf24' : '#92400e', '--color-danger': dark ? '#f87171' : '#b91c1c', '--color-info': dark ? '#60a5fa' : '#2563eb', '--focus-ring': dark ? '#a78bfa' : p.primary, '--shadow-color': dark ? '#00000080' : '#24243a18',
+    '--ink': dark ? '#fafafa' : '#18181b', '--muted': dark ? '#a1a1aa' : '#737382', '--line': dark ? '#3f3f46' : '#e4e4e7', '--bg': dark ? '#09090b' : '#f5f6f8', '--card': dark ? '#18181b' : templateSurface, '--sidebar': dark ? '#111113' : templateSurface, '--soft': dark ? '#1f1f23' : '#f5f5f7', '--theme-primary': p.primary, '--theme-primary-hover': p.accent, '--theme-primary-gradient': `linear-gradient(135deg, ${p.primary}, ${dark ? p.accent : p.primary})`,
     '--theme-background': p.background, '--theme-background-gradient': backgroundGradient,
-    '--theme-sidebar-background': dark ? '#171923' : p.surface, '--theme-sidebar-text': dark ? '#f8fafc' : p.text, '--theme-sidebar-active-background': p.primary, '--theme-sidebar-active-text': '#ffffff',
-    '--theme-header-background': dark ? '#1e2230' : p.surface, '--theme-header-text': dark ? '#f8fafc' : p.text, '--theme-surface-primary': p.surface, '--theme-surface-secondary': dark ? '#24283a' : p.background, '--theme-surface-elevated': dark ? '#2e3348' : '#ffffff',
-    '--theme-card-background': dark ? '#202536' : p.surface, '--theme-card-border': dark ? `${p.accent}66` : `${p.primary}2b`, '--theme-card-shadow': dark ? `0 10px 28px ${p.primary}38` : `0 8px 24px ${p.primary}16`,
+    '--theme-sidebar-background': dark ? '#171923' : templateSurface, '--theme-sidebar-text': dark ? '#f8fafc' : p.text, '--theme-sidebar-active-background': p.primary, '--theme-sidebar-active-text': '#ffffff',
+    '--theme-header-background': dark ? '#1e2230' : templateSurface, '--theme-header-text': dark ? '#f8fafc' : p.text, '--theme-surface-primary': templateSurface, '--theme-surface-secondary': dark ? '#24283a' : p.background, '--theme-surface-elevated': dark ? '#2e3348' : templateSurface,
+    '--theme-card-background': dark ? '#202536' : templateSurface, '--theme-card-border': dark ? `${p.accent}66` : `${p.primary}2b`, '--theme-card-shadow': dark ? `0 10px 28px ${p.primary}38` : `0 8px 24px ${p.primary}16`,
     '--theme-secondary': p.accent, '--theme-accent': p.accent, '--theme-text-primary': dark ? '#f8fafc' : p.text, '--theme-text-secondary': dark ? '#d1d5db' : '#4b5563', '--theme-text-muted': dark ? '#9ca3af' : '#737382', '--theme-text': dark ? '#f8fafc' : p.text,
-    '--theme-border': dark ? `${p.accent}4d` : `${p.primary}26`, '--theme-divider': dark ? '#ffffff1f' : '#e5e7eb', '--theme-input-background': dark ? '#171923' : '#ffffff', '--theme-input-border': dark ? `${p.accent}66` : '#d9dce5', '--theme-focus-ring': `${p.accent}66`,
-    '--theme-table-background': dark ? '#202536' : p.surface, '--theme-table-header': dark ? '#2b3042' : `${p.primary}0d`, '--theme-table-row-alternate': dark ? '#252a3b' : `${p.primary}05`, '--theme-table-row-hover': `${p.accent}18`, '--theme-modal-background': dark ? '#202536' : p.surface, '--theme-dropdown-background': dark ? '#202536' : p.surface, '--theme-chat-background': dark ? '#171923' : p.background, '--theme-scrollbar': p.primary, '--theme-chart-primary': p.primary, '--theme-chart-secondary': p.accent,
+    '--theme-border': dark ? `${p.accent}4d` : `${p.primary}26`, '--theme-divider': dark ? '#ffffff1f' : '#e5e7eb', '--theme-input-background': dark ? '#171923' : templateSurface, '--theme-input-border': dark ? `${p.accent}66` : '#d9dce5', '--theme-focus-ring': `${p.accent}66`,
+    '--theme-table-background': dark ? '#202536' : templateSurface, '--theme-table-header': dark ? '#2b3042' : `${p.primary}0d`, '--theme-table-row-alternate': dark ? '#252a3b' : `${p.primary}05`, '--theme-table-row-hover': `${p.accent}18`, '--theme-modal-background': dark ? '#202536' : templateSurface, '--theme-dropdown-background': dark ? '#202536' : templateSurface, '--theme-chat-background': dark ? '#171923' : p.background, '--theme-scrollbar': p.primary, '--theme-chart-primary': p.primary, '--theme-chart-secondary': p.accent,
   };
   if (config.highContrast) Object.assign(tokens, {
     '--theme-text-primary': dark ? '#ffffff' : '#090909',

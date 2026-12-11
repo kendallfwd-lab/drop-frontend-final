@@ -93,6 +93,11 @@ export function CartProvider({ children }) {
   useEffect(() => {
     try { window.localStorage.setItem('drop-zone-cart', JSON.stringify(cart)); } catch { /* storage is optional */ }
   }, [cart]);
+  useEffect(() => {
+    const clearAfterAccountOrder = () => setCart([]);
+    window.addEventListener('dz:clear-cart', clearAfterAccountOrder);
+    return () => window.removeEventListener('dz:clear-cart', clearAfterAccountOrder);
+  }, []);
 
   useEffect(() => {
     if (!cartNotice) return undefined;

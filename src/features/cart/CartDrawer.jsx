@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { ArrowRight, Check, ShoppingCart, Trash2, X } from 'lucide-react';
 import { QuantityStepper, WhatsAppMark } from '../../components/common/Shared.jsx';
 import { audioProductCount, cartDiscountBreakdown, cartItemCount, cartSubtotal, cartTotal, caseProductCount, createCartWhatsAppUrl, formatCRC, applePencilProductCount, iphoneCaseProductCount } from './cart.js';
 import { createWhatsAppOrder } from '../admin/integrations/storefrontOrderClient.js';
 
 export default function CartDrawer({ open, cart, settings, onClose, onUpdateQuantity, onRemove, onClear, onEditProduct, triggerRef }) {
+  const navigate = useNavigate();
   const closeButtonRef = useRef(null);
   const dialogRef = useRef(null);
   const count = cartItemCount(cart);
@@ -88,6 +90,7 @@ export default function CartDrawer({ open, cart, settings, onClose, onUpdateQuan
         </div>
         <div className="cart-drawer__actions">
           {whatsappError&&<p className="cart-checkout__error" role="alert">{whatsappError}</p>}<button className="button button--whatsapp" type="button" onClick={openWhatsAppOrder} disabled={whatsappBusy}><WhatsAppMark />{whatsappBusy?'Preparando pedido…':'Hacer pedido'} <ArrowRight size={17}/></button>
+          <button type="button" className="cart-account-checkout" onClick={() => { sessionStorage.setItem('dz_pending_account_checkout', JSON.stringify(cart)); navigate('/cuenta/acceso?mode=register&checkout=1'); }}>Registrar compra en mi cuenta</button>
           <button type="button" className="cart-continue" onClick={onClose}>Seguir comprando</button>
         </div>
       </>}

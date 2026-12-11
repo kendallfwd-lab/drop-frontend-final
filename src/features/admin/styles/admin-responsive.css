@@ -149,6 +149,88 @@
   flex: 0 0 auto;
 }
 
+/* Theme Studio: tarjetas y textos legibles en el modo oscuro. */
+.dz-admin.dz-dark .dz-theme-studio,
+.dz-admin.dz-dark .dz-theme-studio h2,
+.dz-admin.dz-dark .dz-theme-studio b,
+.dz-admin.dz-dark .dz-theme-studio label,
+.dz-admin.dz-dark .dz-theme-studio strong {
+  color: #f4f7ff;
+}
+
+.dz-admin.dz-dark .dz-theme-studio-head p,
+.dz-admin.dz-dark .dz-theme-card-title small,
+.dz-admin.dz-dark .dz-theme-templates small,
+.dz-admin.dz-dark .dz-theme-range output {
+  color: #aebbd0 !important;
+}
+
+.dz-admin.dz-dark .dz-theme-templates button {
+  background: #151c2a !important;
+  border-color: #3b4b65 !important;
+  color: #f4f7ff !important;
+}
+
+.dz-admin.dz-dark .dz-theme-templates button:hover,
+.dz-admin.dz-dark .dz-theme-templates button.selected {
+  background: #232b43 !important;
+  border-color: #8b82ff !important;
+}
+
+.dz-admin.dz-dark .dz-theme-templates button.selected {
+  box-shadow: 0 0 0 2px #8b82ff55 !important;
+}
+
+.dz-admin.dz-dark .dz-theme-preview {
+  background: linear-gradient(135deg, #151c2a, #0d1421) !important;
+  border-color: #3b4b65 !important;
+  color: #f4f7ff !important;
+}
+
+.dz-admin.dz-dark .dz-theme-preview:after {
+  background: #202a3d !important;
+  border-color: #3b4b65 !important;
+}
+
+.dz-admin.dz-dark .dz-theme-toggle,
+.dz-admin.dz-dark .dz-theme-range {
+  color: #f4f7ff !important;
+}
+
+.dz-admin.dz-dark .dz-theme-chat-messages p {
+  background: #202a3d !important;
+  color: #f4f7ff !important;
+}
+
+.dz-admin.dz-dark .dz-theme-chat input {
+  background: #151c2a !important;
+  border-color: #3b4b65 !important;
+  color: #f4f7ff !important;
+}
+
+/* Cada plantilla tiene una atmósfera propia, no solo un cambio de color. */
+.dz-theme-templates button[data-template="original"] { background: linear-gradient(135deg, #f0efff, #ffffff) !important; border-color: #c9c4ff !important; }
+.dz-theme-templates button[data-template="christmas"] { background: linear-gradient(135deg, #fff0f2, #fff8e7) !important; border-color: #f0b3a9 !important; }
+.dz-theme-templates button[data-template="halloween"] { background: linear-gradient(135deg, #f4eaff, #fff0df) !important; border-color: #d7b0ed !important; }
+.dz-theme-templates button[data-template="new-year"] { background: linear-gradient(135deg, #eaf1ff, #fff8df) !important; border-color: #b8c9ee !important; }
+.dz-theme-templates button[data-template="valentine"] { background: linear-gradient(135deg, #fff0f5, #ffe6ec) !important; border-color: #edb3c5 !important; }
+.dz-theme-templates button[data-template="costa-rica"] { background: linear-gradient(135deg, #edf5ff, #fff0f2) !important; border-color: #aec8ed !important; }
+.dz-theme-templates button[data-template="black-friday"] { background: linear-gradient(135deg, #202124, #493719) !important; border-color: #b88b31 !important; color: #ffffff !important; }
+.dz-theme-templates button[data-template="summer"] { background: linear-gradient(135deg, #e5fbfa, #fff4dc) !important; border-color: #9edbd4 !important; }
+.dz-theme-templates button[data-template="futuristic"] { background: linear-gradient(135deg, #eaf0ff, #e9faff) !important; border-color: #a9bbff !important; }
+
+.dz-theme-templates button[data-template="black-friday"] small { color: #e3d8bd !important; }
+
+.dz-theme-preview[data-preview-theme="original"] { background: linear-gradient(135deg, #f1efff, #ffffff) !important; }
+.dz-theme-preview[data-preview-theme="christmas"] { background: radial-gradient(circle at 88% 12%, #d51f3d55 0 10%, transparent 30%), linear-gradient(135deg, #fff1f3, #fff8e8) !important; }
+.dz-theme-preview[data-preview-theme="halloween"] { background: radial-gradient(circle at 85% 15%, #b14cff80 0 8%, transparent 28%), linear-gradient(135deg, #21102f, #59244e) !important; color: #ffffff !important; }
+.dz-theme-preview[data-preview-theme="new-year"] { background: radial-gradient(circle at 86% 14%, #e3b73c66 0 7%, transparent 25%), linear-gradient(135deg, #101e42, #1e4b8f) !important; color: #ffffff !important; }
+.dz-theme-preview[data-preview-theme="valentine"] { background: radial-gradient(circle at 88% 12%, #e95c8866 0 9%, transparent 28%), linear-gradient(135deg, #fff0f5, #ffdce8) !important; }
+.dz-theme-preview[data-preview-theme="costa-rica"] { background: linear-gradient(135deg, #eaf4ff 0 45%, #ffffff 45% 68%, #ffecef 68%) !important; }
+.dz-theme-preview[data-preview-theme="black-friday"] { background: radial-gradient(circle at 88% 12%, #d69a2566 0 8%, transparent 26%), linear-gradient(135deg, #101114, #30271a) !important; color: #ffffff !important; }
+.dz-theme-preview[data-preview-theme="summer"] { background: radial-gradient(circle at 88% 12%, #f2a23a66 0 9%, transparent 28%), linear-gradient(135deg, #dffaf8, #fff0d1) !important; }
+.dz-theme-preview[data-preview-theme="futuristic"] { background: radial-gradient(circle at 88% 12%, #6c8cff80 0 9%, transparent 30%), linear-gradient(135deg, #111b3c, #2453a3) !important; color: #ffffff !important; }
+
 /* En escritorio la barra no depende del alto del contenido ni deja huecos al bajar la página. */
 @media (min-width: 1101px) {
   .dz-sidebar {

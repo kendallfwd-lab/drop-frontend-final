@@ -16,6 +16,10 @@ const AdminDashboard = lazy(() => import('../features/admin/pages/AdminDashboard
 const PrivacyPage = lazy(async () => ({ default: (await import('../features/admin/pages/GovernancePages.jsx')).PrivacyPage }));
 const TermsPage = lazy(async () => ({ default: (await import('../features/admin/pages/GovernancePages.jsx')).TermsPage }));
 const DataRequestPage = lazy(async () => ({ default: (await import('../features/admin/pages/GovernancePages.jsx')).DataRequestPage }));
+const CustomerAccess = lazy(() => import('../features/customer/CustomerAccess.jsx'));
+const CustomerDashboard = lazy(() => import('../features/customer/CustomerDashboard.jsx'));
+const ForgotPassword = lazy(async () => ({ default: (await import('../features/customer/PasswordRecovery.jsx')).ForgotPassword }));
+const ResetPassword = lazy(async () => ({ default: (await import('../features/customer/PasswordRecovery.jsx')).ResetPassword }));
 
 function RouteLoading() {
   return <main className="route-loading" aria-live="polite">Cargando sección…</main>;
@@ -32,6 +36,10 @@ export default function AppRoutes() {
       <Route element={<AdminRoute />}><Route path="/admin" element={<LazyRoute><AdminDashboard /></LazyRoute>} /></Route>
     </Route>
     <Route element={<SiteLayout />}>
+      <Route path="cuenta/acceso" element={<LazyRoute><CustomerAccess /></LazyRoute>} />
+      <Route path="mi-drop-zone" element={<LazyRoute><CustomerDashboard /></LazyRoute>} />
+      <Route path="forgot-password" element={<LazyRoute><ForgotPassword /></LazyRoute>} />
+      <Route path="reset-password" element={<LazyRoute><ResetPassword /></LazyRoute>} />
       <Route index element={<HomePage />} />
       <Route path="catalogo" element={<LazyRoute><CatalogPage /></LazyRoute>} />
       <Route path="productos/:productId" element={<LazyRoute><ProductPage /></LazyRoute>} />

@@ -18,15 +18,15 @@ export default function AdminLogin() {
   const passwordRef = useRef(null);
 
   if (loading) return <main className="dz-login-page"><div className="dz-login-loading">Comprobando sesión segura…</div></main>;
-  if (user) return <Navigate to="/admin" replace />;
+  if (user) return <Navigate to={user.role === 'cliente' ? '/mi-drop-zone' : '/admin'} replace />;
 
   const submit = async (event) => {
     event.preventDefault();
     setError('');
     setBusy(true);
     try {
-      await login(email, password);
-      navigate('/admin', { replace: true });
+      const authenticatedUser = await login(email, password);
+      navigate(authenticatedUser.role === 'cliente' ? '/mi-drop-zone' : '/admin', { replace: true });
     } catch (requestError) {
       setError(requestError.message || 'Correo o contraseña incorrectos.');
     } finally {
@@ -67,7 +67,7 @@ export default function AdminLogin() {
         <form onSubmit={submit} className="dz-login-form">
           <label htmlFor="admin-email">Correo electrónico</label>
           <input id="admin-email" type="email" autoComplete="username" placeholder="nombre@dropzone.cr" value={email} onChange={(event) => setEmail(event.target.value)} required />
-          <div className="dz-password-label"><label htmlFor="admin-password">Contraseña</label><a className="dz-text-button" href="mailto:soporte@dropzone.cr?subject=Recuperar%20acceso%20administrativo">¿Necesitás ayuda?</a></div>
+          <div className="dz-password-label"><label htmlFor="admin-password">Contraseña</label><a className="dz-text-button" href="/forgot-password">Cambiar contraseña</a></div>
           <div className="dz-password-input"><input ref={passwordRef} id="admin-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="••••••••••••" value={password} onChange={(event) => setPassword(event.target.value)} required /><button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setShowPassword((current) => !current)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
           {error && <div className="dz-login-error" role="alert">{error}</div>}
           <button className="dz-login-submit" type="submit" disabled={busy}>{busy ? 'Verificando…' : 'Ingresar al panel'} <ArrowRight size={17} /></button>
